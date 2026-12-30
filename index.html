@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#e9eef0" />
+    <meta name="description" content="แผนที่ 3 มิติแสดงผลเลือกตั้งจำลองธีมสัตว์ ราย 77 จังหวัด 400 เขต" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/mock/results.json" as="fetch" crossorigin />
+    <script>
+      // Before first paint, so a dark page never flashes white.
+      try {
+        var theme = localStorage.getItem('theme')
+      } catch (e) {}
+      document.documentElement.dataset.theme =
+        theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
+    <title>สภาสัตว์ | ผลเลือกตั้งจำลอง</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
